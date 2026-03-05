@@ -1,10 +1,12 @@
 export class Conta{
-    constructor (titular){
-    this.titular = titular;
+    constructor (pessoa){
+    this.pessoa = pessoa;
     this.saldo = 0;
+    this.historico=[];
 }
     depositar (valor){
         this.saldo += valor;
+        this.historico.push("Depositar: +R$"+valor.toFixed(2));
     }
 
 
@@ -13,47 +15,35 @@ export class Conta{
             throw "Saldo insuficiente"
         }
         this.saldo -= valor;
+        this.historico.push("sacar: -R$ "+ valor.toFixed(2))
     }
 
     transferir (outraConta, valor) {
         this.sacar(valor);
         outraConta.depositar(valor)
+        
+        this.historico[this.historico.length -1] = 
+        "Transferencia enviar de " + outraConta.pessoa.nome + ": - R$" + valor.toFixed(2); 
+
+
+        outraConta.historico[outraConta.historico.length -1] = 
+        "Transferencia recebida de " + this.pessoa.nome + ": +R$ "+ valor.toFixed(2); 
     }
-}
+    exibirSaldo(){
+        console.log(this.pessoa.nome+ "- Saldo: R$"+this.saldo);
+    }
 
 
-
-let conta1 = new Conta("Thais")
-let conta2 = new Conta("Bedevaldo")
-
- conta1.depositar(2000)
- conta2.depositar(3000)
-
- console.log(conta1.titular + "  - R$  " + conta1.saldo)
- console.log(conta2.titular + "  - R$  " + conta2.saldo)
- 
-try{
-    
- conta1.sacar(900)
- conta2.sacar(1500)
-}
-catch(error){
-    console.error("Erro: "+ error)
-}
-
-
- console.log("Transição 01")
- console.log(conta1.titular + "  - R$  " + conta1.saldo)
- console.log(conta2.titular + "  - R$  " + conta2.saldo)
-
-
- try{
-    conta2.transferir(conta1,500)
- } catch(error){
-    console.log("Error: " + error )
- }
-
- console.log("Transição 02")
- console.log(conta1.titular + "  - R$  " + conta1.saldo)
- console.log(conta2.titular + "  - R$  " + conta2.saldo)
-
+    exibirHistorico(){
+        console.log('-------------Historico de '+ this.pessoa.nome+"----")
+        if(this.historico.length===0){
+            console.log("Nenhuma operação realizada!")
+            }
+            else{
+                for(let operacao in this.historico){
+                    console.log(" "+ this.historico[operacao]);
+                }
+            }
+            console.log("Saldo atual: R$"+this.saldo.toFixed(2))
+        }
+    }
