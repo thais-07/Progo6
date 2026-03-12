@@ -20,10 +20,33 @@ export class Carinho{
         console.log ("Cliente: "+ this.cliente.nome)
         console.log("Telefone: "+ this.cliente.telefone)
 
-        for(let i in this.itens){
+        /*for(let i in this.itens){
             console.log(this.itens[i].nome+ " - RS" + this.itens[i].preco)
-        }
+        }*/
+       this.itens.map(function(item){
+        console.log(item.nome+"- R$ " + itens.preco)
+       })
         console.log("Total RS"+ this.calcularTotal().toFixed(2))
+       
     }
+    flitrarProduto(valorMin = 0, valorMax = 0){
+    let filtrados = this.itens.filter(function(item){
+       item.preco>=valorMin && item.preco<=valorMax;
+    }) 
+    filtrados.map(function(item){
+        console.log(item.nome+ "-- R$" +item.preco)
+    })
+   }
+   
+   }
 
-}
+ 
+
+
+        
+    
+        
+
+    
+
+

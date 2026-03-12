@@ -19,5 +19,5 @@ let ap = notas.filter(function (item) {
     return item.nota >=6;
 })
 ap.map(function(item){
-    console.log("Nome: " + item.nome + " - Nota: "+ item.nota);
+    console.log("Nome: " + item.nome + " - Nota: "+ item.nome);
 })
